@@ -21,5 +21,4 @@ azan_sobh = prayer_time["result"]['azan_sobh']
 azan_zohr = prayer_time["result"]['azan_zohr']
 print(azan_sobh)
 
-prayer_list = (azan_sobh, azan_zohr)
-backend.add_time(pryaer_list=prayer_list)
+# prayer_list = (azan_sobh, azan_zohr, )
