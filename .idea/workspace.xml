@@ -4,6 +4,7 @@
     <list default="true" id="2d09e45c-1d31-457b-9418-044c0619cfa7" name="Changes" comment="test commit">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Asset/prayer.py" beforeDir="false" afterPath="$PROJECT_DIR$/Asset/prayer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,6 +20,9 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Asset/prayer.py" root0="SKIP_INSPECTION" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -38,10 +42,10 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "WebServerToolWindowFactoryState": "false",
     "last_opened_file_path": "D:/mahdi-linux/programming/owghat-api",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+    "settings.editor.selected.configurable": "preferences.keymap"
   }
 }]]></component>
-  <component name="RunManager" selected="Python.prayer">
+  <component name="RunManager" selected="Python.main">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="owghat-api" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -88,8 +92,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.prayer" />
         <item itemvalue="Python.main" />
+        <item itemvalue="Python.prayer" />
       </list>
     </recent_temporary>
   </component>
@@ -104,7 +108,8 @@
       <workItem from="1663435893307" duration="1871000" />
       <workItem from="1663438090541" duration="76000" />
       <workItem from="1663439337359" duration="700000" />
-      <workItem from="1663440070088" duration="5913000" />
+      <workItem from="1663440070088" duration="6633000" />
+      <workItem from="1663482694304" duration="2092000" />
     </task>
     <servers />
   </component>
@@ -123,7 +128,7 @@
     </option>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/owghat_api$prayer.coverage" NAME="prayer Coverage Results" MODIFIED="1663446031087" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
-    <SUITE FILE_PATH="coverage/owghat_api$main.coverage" NAME="main Coverage Results" MODIFIED="1663440166345" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/owghat_api$prayer.coverage" NAME="prayer Coverage Results" MODIFIED="1663485027940" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
+    <SUITE FILE_PATH="coverage/owghat_api$main.coverage" NAME="main Coverage Results" MODIFIED="1663485179190" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
