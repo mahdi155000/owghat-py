@@ -20,7 +20,24 @@ azan_zohr = prayer_time['azan_zohr']
 # print()
 
 prayer_time_list = []
-def find_now_prayer(owghat:dict = prayer_time):
+
+
+def show_all_prayer(owghat:dict = prayer_time):
+    time_list = []
+    time_name = []
+    for index, (key, value) in enumerate(owghat.items()):
+        time_name.append(key)
+        time_list.append(value)
+
+    time_list = time_list[0:6]
+    time_name = time_name[0:6]
+    time_all = zip(time_list,time_name)
+    prayer_time = list(time_all)
+
+    return  prayer_time
+
+
+def find_now_prayer(owghat:dict = show_all_prayer()):
     prayer_name = owghat
     now = datetime.now()
     # current_time = now.strftime("%H:%S")
@@ -31,22 +48,16 @@ def find_now_prayer(owghat:dict = prayer_time):
     # azan_maghreb = owghat["azan_maghreb"]
     # nimeshab = owghat["nimeshab"]
 
-    time_list = []
-    time_name = []
-    for index, (key, value) in enumerate(prayer_name.items()):
-        time_name.append(key)
-        time_list.append(value)
-
-    time_list = time_list[0:6]
-    time_name = time_name[0:6]
-    time_all = zip(time_list,time_name)
-    # now = datetime(2022,9,18,13,15)
-    # print(now)
+    now = datetime(2022,9,19,12,35)
+    print(now)
     imports_prayer = []
-    for index, (ptime, pname) in enumerate(time_all):
-        if now.hour < int(ptime[0:2]):
+    for index, (ptime, pname) in enumerate(owghat):
+        print(index, ptime, pname)
+        if now.hour <= int(ptime[0:2]):
+            # print(pname)
             # print(ptime)
-            imports_prayer.append([pname, ptime])
+            if now.minute <= int(ptime[3:5]):
+                imports_prayer.append([pname, ptime])
         elif now.hour > int(ptime[0:2]): # This line may not exists
             pass
 
@@ -59,5 +70,3 @@ def find_now_prayer(owghat:dict = prayer_time):
     # print(nimeshab[0:2])
     # print(nimeshab)
     # print(nimeshab[3:5])
-def show_all_prayer(owghat:dict = prayer_time):
-    return owghat
