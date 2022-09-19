@@ -59,6 +59,5 @@ def find_now_prayer(owghat:dict = prayer_time):
     # print(nimeshab[0:2])
     # print(nimeshab)
     # print(nimeshab[3:5])
-
-
-# find_now_prayer(prayer_time)
+def show_all_prayer(owghat:dict = prayer_time):
+    return owghat
