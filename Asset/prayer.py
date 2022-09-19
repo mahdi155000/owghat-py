@@ -48,7 +48,7 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # azan_maghreb = owghat["azan_maghreb"]
     # nimeshab = owghat["nimeshab"]
 
-    now = datetime(2022,9,19,12,35)
+    # now = datetime(2022,9,19,12,35)
     print(now)
     imports_prayer = []
     for index, (ptime, pname) in enumerate(owghat):
