@@ -5,3 +5,5 @@ test.py
 Asset/test_prayer.db
 /.vscode/
 Asset/__pycache__/
+
+**/__pycache__/
