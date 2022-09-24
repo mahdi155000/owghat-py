@@ -66,6 +66,3 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # print(nimeshab[0:2])
     # print(nimeshab)
     # print(nimeshab[3:5])
-
-# print(show_all_prayer())
-print(find_now_prayer())
