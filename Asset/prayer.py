@@ -22,6 +22,9 @@ def show_all_prayer(owghat:dict = prayer_time):
         time_name.append(key)
         time_list.append(value)
         # print(index, key, value)
+    prayer_time = zip(time_name,time_list)
+    prayer_time = list(prayer_time)
+    prayer_time = prayer_time[5:12]
     return  prayer_time
 
 
@@ -59,4 +62,4 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # print(nimeshab)
     # print(nimeshab[3:5])
 
-print(show_all_prayer)
+print(show_all_prayer())
