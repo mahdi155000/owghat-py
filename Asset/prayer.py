@@ -40,15 +40,14 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # azan_maghreb = owghat["Maghreb"]
     # nimeshab = owghat["Midnight"]
 
-    now = datetime(2022,9,25,00,4)
+    # now = datetime(2022,9,25,18,24)
     print(now)
     imports_prayer = []
-    pass
     for index, (pname, ptime) in enumerate(owghat):
         print(index, pname, ptime)
         if now.hour <= int(ptime[0:2]):
-            print(pname)
-            print(ptime)
+            # print(pname)
+            # print(ptime)
             if now.minute <= int(ptime[3:5]):
                 imports_prayer.append([pname, ptime])
         elif now.hour > int(ptime[0:2]): # This line may not exists
@@ -64,5 +63,5 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # print(nimeshab)
     # print(nimeshab[3:5])
 
-print(show_all_prayer())
-# print(find_now_prayer())
+# print(show_all_prayer())
+print(find_now_prayer())
