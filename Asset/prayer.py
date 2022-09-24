@@ -3,13 +3,13 @@ from datetime import datetime
 
 
 
-response = requests.get("https://api.keybit.ir/owghat")
+# response = requests.get("https://prayer.aviny.com/api/prayertime/")
 parameters = {
 #    "city": "سبزوار",
     "long":  57.678625,
     "lat": 36.210356
 }
-response= requests.get("https://api.keybit.ir/owghat", params=parameters)
+response= requests.get("https://prayer.aviny.com/api/prayertimes/", params=parameters)
 # print(response.json())
 prayer_time = response.json()
 prayer_time = prayer_time["result"]
