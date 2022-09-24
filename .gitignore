@@ -4,4 +4,4 @@
 test.py
 Asset/test_prayer.db
 /.vscode/
-/.idea/
+Asset/__pycache__/

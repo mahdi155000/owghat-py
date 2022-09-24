@@ -2,19 +2,12 @@ import requests
 from datetime import datetime
 
 
-
-response = requests.get("https://api.keybit.ir/owghat")
-parameters = {
-#    "city": "سبزوار",
-    "long":  57.678625,
-    "lat": 36.210356
-}
-response= requests.get("https://api.keybit.ir/owghat", params=parameters)
+city_code = "822" 
+response= requests.get("https://prayer.aviny.com/api/prayertimes/"+ city_code)
 # print(response.json())
 prayer_time = response.json()
-prayer_time = prayer_time["result"]
-azan_sobh = prayer_time['azan_sobh']
-azan_zohr = prayer_time['azan_zohr']
+azan_sobh = prayer_time['Imsaak']
+azan_zohr = prayer_time['Noon']
 # print(azan_sobh)
 #
 # print()
@@ -28,12 +21,11 @@ def show_all_prayer(owghat:dict = prayer_time):
     for index, (key, value) in enumerate(owghat.items()):
         time_name.append(key)
         time_list.append(value)
-
-    time_list = time_list[0:6]
-    time_name = time_name[0:6]
-    time_all = zip(time_list,time_name)
-    prayer_time = list(time_all)
-
+        # print(index, key, value)
+    prayer_time = zip(time_name,time_list)
+    prayer_time = list(prayer_time)
+    prayer_time = prayer_time[5:12]
+    del prayer_time[2]
     return  prayer_time
 
 
@@ -41,25 +33,29 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     prayer_name = owghat
     now = datetime.now()
     # current_time = now.strftime("%H:%S")
-    # azan_sobh = owghat["azan_sobh"]
-    # tolu_aftab = owghat["tolu_aftab"]
-    # azan_zohr = owghat["azan_zohr"]
-    # ghorub_aftab = owghat["ghorub_aftab"]
-    # azan_maghreb = owghat["azan_maghreb"]
-    # nimeshab = owghat["nimeshab"]
+    # azan_sobh = owghat["Imsaak"]
+    # tolu_aftab = owghat["Sunrse"]
+    # azan_zohr = owghat["Noon"]
+    # ghorub_aftab = owghat["Sunset"]
+    # azan_maghreb = owghat["Maghreb"]
+    # nimeshab = owghat["Midnight"]
 
-    # now = datetime(2022,9,19,12,35)
+    # now = datetime(2022,9,25,4,34)
     print(now)
     imports_prayer = []
-    for index, (ptime, pname) in enumerate(owghat):
-        print(index, ptime, pname)
-        if now.hour <= int(ptime[0:2]):
+    for index, (pname, ptime) in enumerate(owghat):
+        print(index, pname, ptime)
+        if now.hour < int(ptime[0:2]):
             # print(pname)
             # print(ptime)
-            if now.minute <= int(ptime[3:5]):
+            # if now.minute < int(ptime[3:5]):
+                # imports_prayer.append([pname, ptime])
+            imports_prayer.append([pname, ptime])
+        elif now.hour == int(ptime[0:2]):
+            if now.minute < int(ptime[3:5]):
                 imports_prayer.append([pname, ptime])
         elif now.hour > int(ptime[0:2]): # This line may not exists
-            pass
+            continue
 
     imports_prayer = imports_prayer[0]
     return imports_prayer
