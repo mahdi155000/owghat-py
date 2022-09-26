@@ -14,7 +14,16 @@ azan_zohr = prayer_time['Noon']
 
 prayer_time_list = []
 
-
+def show_all_data(data_list:dict = prayer_time):
+    data_name = []
+    data_item = []
+    for index, (key,value) in enumerate(data_list.items()):
+        data_name.append(key)
+        data_item.append(value)
+    all_data = zip(data_name,data_item)
+    all_data = list(all_data)
+    all_data = all_data[:14]
+    return all_data
 def show_all_prayer(owghat:dict = prayer_time):
     time_list = []
     time_name = []
