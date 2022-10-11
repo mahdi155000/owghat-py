@@ -3,14 +3,10 @@
   <component name="ChangeListManager">
     <list default="true" id="2d09e45c-1d31-457b-9418-044c0619cfa7" name="Changes" comment="test commit">
       <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Asset/a.db" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Asset/backend.py" beforeDir="false" afterPath="$PROJECT_DIR$/Asset/backend.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Asset/new_prayer.db" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Asset/orders.db" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Asset/new_prayer.db" beforeDir="false" afterPath="$PROJECT_DIR$/Asset/new_prayer.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Asset/prayer.py" beforeDir="false" afterPath="$PROJECT_DIR$/Asset/prayer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Asset/test_prayer.db" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/__main__.py" beforeDir="false" afterPath="$PROJECT_DIR$/__main__.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -53,7 +49,12 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;com.maddyhome.idea.vim.ui.VimEmulationConfigurable&quot;
   }
 }</component>
-  <component name="RunManager" selected="Python.test">
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.prayer">
     <configuration name="backend" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="owghat-api" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -166,9 +167,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.prayer" />
         <item itemvalue="Python.test" />
         <item itemvalue="Python.backend" />
-        <item itemvalue="Python.prayer" />
         <item itemvalue="Python.get" />
         <item itemvalue="Python.main" />
       </list>
@@ -190,7 +191,7 @@
       <workItem from="1664216433566" duration="8436000" />
       <workItem from="1664224993607" duration="4715000" />
       <workItem from="1665486571347" duration="2460000" />
-      <workItem from="1665505355998" duration="5172000" />
+      <workItem from="1665505355998" duration="7978000" />
     </task>
     <servers />
   </component>
@@ -210,9 +211,9 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/owghat_api$get.coverage" NAME="get Coverage Results" MODIFIED="1664229460074" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
-    <SUITE FILE_PATH="coverage/owghat_api$backend.coverage" NAME="backend Coverage Results" MODIFIED="1665509931797" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
-    <SUITE FILE_PATH="coverage/owghat_api$test.coverage" NAME="test Coverage Results" MODIFIED="1665510526220" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/owghat_api$backend.coverage" NAME="backend Coverage Results" MODIFIED="1665512490226" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
+    <SUITE FILE_PATH="coverage/owghat_api$test.coverage" NAME="test Coverage Results" MODIFIED="1665512659400" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/owghat_api$main.coverage" NAME="main Coverage Results" MODIFIED="1663489757468" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/owghat_api$prayer.coverage" NAME="prayer Coverage Results" MODIFIED="1665509630900" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
+    <SUITE FILE_PATH="coverage/owghat_api$prayer.coverage" NAME="prayer Coverage Results" MODIFIED="1665513208299" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Asset" />
   </component>
 </project>

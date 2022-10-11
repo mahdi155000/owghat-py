@@ -68,6 +68,6 @@ data_name = 'new_prayer'
 # all_data = read_data("test_prayer")
 # print(all_data)
 
-print(read_data(data_name))
+# print(read_data(data_name, '1401-7-27'))
 # create_database(data_name)
 # add_time(data_name, day_month, data_list)
