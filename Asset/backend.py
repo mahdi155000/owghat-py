@@ -1,45 +1,73 @@
 import sqlite3
-import prayer
+# import prayer
+
 
 def create_database(name):
     conn = sqlite3.connect("new_prayer.db")
     cur = conn.cursor()
     # cur.execute(f"CREATE TABLE IF NOT EXISTS (CityName TEXT, CountryName TEXT, CityLName TEXT, CountryLName TEXT, TimeZone FLOAT, Imsaak TEXT, Sunrise TEXT, SunriseDT TEXT, Noon TEXT, Sunset TEXT, Maghreb TEXT, Midnight TEXT, Today TEXT, TodayQamari TEXT)")
-    cur.execute(f"CREATE TABLE IF NOT EXISTS {name}(TName TEXT, TData BLOB)")
+    # cur.execute(f"CREATE TABLE IF NOT EXISTS {name}(DayMonth INT primary key ,  TData BLOB)")
     # cur.execute(f"CREATE TABLE IF NOT EXISTS test_prayer(TName TEXT, TData BLOB)")
+    conn.execute(f"CREATE TABLE IF NOT EXISTS {name}(PDate TEXT primary key , Imsaak TEXT, Sunrise TEXT, Noon TEXT, Sunset TEXT, Maghreb TEXT, Midnight TEXT)")
     conn.commit()
 
 
-def add_time(name, all_data):
+def add_time(name,day_month, all_data):
     conn = sqlite3.connect("new_prayer.db")
     cur = conn.cursor()
     # cur.execute(f"INSERT INTO prayer_time(azan_sobh, azan_zohr) VALUES({az_sobh, az_zohr}); ")
     # cur.execute("INSERT INTO test_prayer VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?);", prayer_list)
     # cur.executemany(f"INSERT INTO {name} VALUES (?, ?);", prayer_list)
     # cur.execute(f"INSERT INTO {name}(TName, TData) VALUES ('ali', '152' );")
-    cur.executemany(f"INSERT INTO {name} VALUES(?, ?);", all_data)
+    # cur.executemany(f"INSERT INTO {name} VALUES(?, ?);",day_month, all_data)
+    # cur.execute("INSERT INTO prayer VALUES ('07/19', '04:19', '05:42', '11:26', '17:09', '17:27', '22:44')")
+    # cur.execute(f"INSERT INTO {name} VALUES (?,?,?,?,?,?,?);",day_month, all_data[0], all_data[1], all_data[2], all_data[3], all_data[4], all_data[5])
+    cur.execute(f"INSERT INTO {name} VALUES ('{day_month}', '{all_data[0]}', '{all_data[1]}', '{all_data[2]}', '{all_data[3]}', '{all_data[4]}', '{all_data[5]}');")
     conn.commit()
+
 
 def drop_table(name):
     conn = sqlite3.connect("new_prayer.db")
     cur = conn.cursor()
     cur.execute(f"DROP TABLE {name}")
     conn.commit()
-def read_data(name):
+
+
+def read_data(name, pdate):
     conn = sqlite3.connect("new_prayer.db")
     cur = conn.cursor()
-    cur.execute(f"SELECT * FROM {name};")
+    cur.execute(f"SELECT * FROM {name} WHERE PDate=?;",(pdate,))
     all_result = cur.fetchall()
     return all_result
 
 
-data_name = 'test_prayer'
-data_list = prayer.show_all_prayer()
-data_list = tuple(data_list)
+data_name = 'new_prayer'
+# data_list = prayer.show_prayer_time()
+# data_list = tuple(data_list)
+# day = prayer.api_day
+# month = prayer.api_month
+
+# while True:
+#     if month <= 12:
+#         print(f"month is:{month}")
+#         if day <= 30:
+#             day +=1
+#             print(f"day is: {day}")
+#             add_time(data_name, str(month) + "/" + str(day), data_list)
+#         else:
+#             month +=1
+#             day =1
+#     else:
+#         break
+
+
+# day_month = str(month) + "/" + str(day)
+# print(day_month)
 # data_list = ("mahdi", "152")
-print(data_list)
+# print(data_list)
 # all_data = read_data("test_prayer")
 # print(all_data)
 
+print(read_data(data_name))
 # create_database(data_name)
-add_time(data_name,data_list)
+# add_time(data_name, day_month, data_list)

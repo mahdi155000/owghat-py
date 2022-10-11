@@ -1,4 +1,4 @@
-from Asset import prayer
+# from Asset import prayer
 
 
 if __name__ == "__main__":

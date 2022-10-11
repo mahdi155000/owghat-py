@@ -1,79 +1,74 @@
 import requests
 from datetime import datetime
+import backend
 
-api_month = 7
-api_day = 0
-options = {
-    "city": "سبزوار",
+api_month= 7
+api_day= 20
+response = requests.get("https://api.keybit.ir/owghat")
+parameters = {
+#    "city": "سبزوار",
+    "long":  57.678625,
+    "lat": 36.210356,
     "month": api_month,
     "day": api_day
-
 }
-response= requests.get("https://api.keybit.ir/owghat", options)
+response= requests.get("https://api.keybit.ir/owghat", params=parameters)
 # print(response.json())
-prayer_time = response.json()
+# prayer_time = response.json()
+# prayer_time = prayer_time["result"]
+# azan_sobh = prayer_time['azan_sobh']
+# azan_zohr = prayer_time['azan_zohr']
 # print(azan_sobh)
 #
 # print()
 
 prayer_time_list = []
 
-def show_all_data(data_list:dict = prayer_time):
-    data_name = []
-    data_item = []
-    for index, (key,value) in enumerate(data_list.items()):
-        data_name.append(key)
-        data_item.append(value)
-    all_data = zip(data_name,data_item)
-    all_data = list(all_data)
-    all_data = all_data[:14]
-    return all_data
-def show_all_prayer(owghat:dict = prayer_time):
+
+def show_all_prayer(owghat:dict ):
     time_list = []
-    owghat = owghat[1][1:]
-    return owghat
+    time_name = []
+    for index, (key, value) in enumerate(owghat.items()):
+        time_name.append(key)
+        time_list.append(value)
 
+    time_list = time_list[0:6]
+    time_name = time_name[0:6]
+    time_all = zip(time_list,time_name)
+    prayer_time = list(time_all)
 
-def prayer_database(owghat:dict = prayer_time):
-    # time_name = []
-    time_list = []
-    # prayer_time = zip(time_name,time_list)
-    # prayer_time = list(prayer_time)
-    # prayer_time = prayer_time[5:13]
-    # del prayer_time[2]
-    # return  prayer_time
-    time_list = time_list[5:14]
-    del time_list[2]
-    del time_list[-2]
-    return time_list
+    return  prayer_time
 
-def find_now_prayer(owghat:dict = show_all_prayer()):
+def show_prayer_time(owghat:dict ):
+    prayer_time = []
+    for index, (key, value) in enumerate(owghat.items()):
+        prayer_time.append(value)
+    prayer_time = prayer_time[0:6]
+    return prayer_time
+
+def find_now_prayer(owghat:dict ):
     prayer_name = owghat
     now = datetime.now()
     # current_time = now.strftime("%H:%S")
-    # azan_sobh = owghat["Imsaak"]
-    # tolu_aftab = owghat["Sunrse"]
-    # azan_zohr = owghat["Noon"]
-    # ghorub_aftab = owghat["Sunset"]
-    # azan_maghreb = owghat["Maghreb"]
-    # nimeshab = owghat["Midnight"]
+    # azan_sobh = owghat["azan_sobh"]
+    # tolu_aftab = owghat["tolu_aftab"]
+    # azan_zohr = owghat["azan_zohr"]
+    # ghorub_aftab = owghat["ghorub_aftab"]
+    # azan_maghreb = owghat["azan_maghreb"]
+    # nimeshab = owghat["nimeshab"]
 
-    # now = datetime(2022,9,25,4,34)
+    # now = datetime(2022,9,19,12,35)
     print(now)
     imports_prayer = []
-    for index, (pname, ptime) in enumerate(owghat):
-        print(index, pname, ptime)
-        if now.hour < int(ptime[0:2]):
+    for index, (ptime, pname) in enumerate(owghat):
+        print(index, ptime, pname)
+        if now.hour <= int(ptime[0:2]):
             # print(pname)
             # print(ptime)
-            # if now.minute < int(ptime[3:5]):
-                # imports_prayer.append([pname, ptime])
-            imports_prayer.append([pname, ptime])
-        elif now.hour == int(ptime[0:2]):
-            if now.minute < int(ptime[3:5]):
+            if now.minute <= int(ptime[3:5]):
                 imports_prayer.append([pname, ptime])
         elif now.hour > int(ptime[0:2]): # This line may not exists
-            continue
+            pass
 
     imports_prayer = imports_prayer[0]
     return imports_prayer
@@ -84,4 +79,35 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # print(nimeshab[0:2])
     # print(nimeshab)
     # print(nimeshab[3:5])
-print(prayer_database())
+# print(show_prayer_time())
+
+data_name = 'new_prayer'
+# data_list = show_prayer_time()
+# data_list = tuple(data_list)
+day = api_day
+month = api_month
+while True:
+    if month <= 12:
+        print(f"month is:{month}")
+        if day <= 30:
+            day +=1
+            print(f"day is: {day}")
+            parameters = {
+                #    "city": "سبزوار",
+                "long": 57.678625,
+                "lat": 36.210356,
+                "month": month,
+                "day":day
+            }
+            response = requests.get("https://api.keybit.ir/owghat", params=parameters)
+            prayer_time = response.json()
+            prayer_time = prayer_time["result"]
+            data_list = show_prayer_time(prayer_time)
+            data_list = tuple(data_list)
+            backend.add_time(data_name, str(month) + "/" + str(day), data_list)
+            print(data_list)
+        else:
+            month +=1
+            day =0
+    else:
+        break
