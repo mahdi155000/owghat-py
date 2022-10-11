@@ -29,18 +29,19 @@ def show_prayer():
             time_name.append(prayer_dict[index])
 
             if now.hour < int(value[0:2]):
-                imports_prayer.append(prayer_dict[index], value)
+                imports_prayer.append([prayer_dict[index], value])
             elif now.hour == int(value[0:2]):
                 if now.minute < int(value[3:5]):
-                    imports_prayer.append(prayer_dict[index], value)
+                    imports_prayer.append([prayer_dict[index], value])
             elif now.hour > int(value[0:2]):
                 # print("This Pryaer is finished")
-                imports_prayer = "This prayer is finished"
+                imports_prayer.append([prayer_dict[index], value])
 
         # print(index, prayer_dict[index], value)
 
     prayer_time = zip(time_name, time_list)
     prayer_time = list(prayer_time)
+    imports_prayer = imports_prayer[0]
     return prayer_time , imports_prayer
 
 # print(show_prayer()[1])
