@@ -1,13 +1,17 @@
 import requests
 from datetime import datetime
 
+api_month = 7
+api_day = 0
+options = {
+    "city": "سبزوار",
+    "month": api_month,
+    "day": api_day
 
-city_code = "822" 
-response= requests.get("https://prayer.aviny.com/api/prayertimes/"+ city_code)
+}
+response= requests.get("https://api.keybit.ir/owghat", options)
 # print(response.json())
 prayer_time = response.json()
-azan_sobh = prayer_time['Imsaak']
-azan_zohr = prayer_time['Noon']
 # print(azan_sobh)
 #
 # print()
@@ -26,17 +30,22 @@ def show_all_data(data_list:dict = prayer_time):
     return all_data
 def show_all_prayer(owghat:dict = prayer_time):
     time_list = []
-    time_name = []
-    for index, (key, value) in enumerate(owghat.items()):
-        time_name.append(key)
-        time_list.append(value)
-        # print(index, key, value)
-    prayer_time = zip(time_name,time_list)
-    prayer_time = list(prayer_time)
-    prayer_time = prayer_time[5:12]
-    del prayer_time[2]
-    return  prayer_time
+    owghat = owghat[1][1:]
+    return owghat
 
+
+def prayer_database(owghat:dict = prayer_time):
+    # time_name = []
+    time_list = []
+    # prayer_time = zip(time_name,time_list)
+    # prayer_time = list(prayer_time)
+    # prayer_time = prayer_time[5:13]
+    # del prayer_time[2]
+    # return  prayer_time
+    time_list = time_list[5:14]
+    del time_list[2]
+    del time_list[-2]
+    return time_list
 
 def find_now_prayer(owghat:dict = show_all_prayer()):
     prayer_name = owghat
@@ -75,3 +84,4 @@ def find_now_prayer(owghat:dict = show_all_prayer()):
     # print(nimeshab[0:2])
     # print(nimeshab)
     # print(nimeshab[3:5])
+print(prayer_database())

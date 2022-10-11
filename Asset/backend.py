@@ -20,6 +20,11 @@ def add_time(name, all_data):
     cur.executemany(f"INSERT INTO {name} VALUES(?, ?);", all_data)
     conn.commit()
 
+def drop_table(name):
+    conn = sqlite3.connect("new_prayer.db")
+    cur = conn.cursor()
+    cur.execute(f"DROP TABLE {name}")
+    conn.commit()
 def read_data(name):
     conn = sqlite3.connect("new_prayer.db")
     cur = conn.cursor()
@@ -30,6 +35,7 @@ def read_data(name):
 
 data_name = 'test_prayer'
 data_list = prayer.show_all_prayer()
+data_list = tuple(data_list)
 # data_list = ("mahdi", "152")
 print(data_list)
 # all_data = read_data("test_prayer")
