@@ -50,7 +50,7 @@
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.oprayer">
+  <component name="RunManager" selected="Python.__main__">
     <configuration name="__main__" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="owghat-api" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -163,8 +163,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.oprayer" />
         <item itemvalue="Python.__main__" />
+        <item itemvalue="Python.oprayer" />
         <item itemvalue="Python.test" />
         <item itemvalue="Python.prayer" />
         <item itemvalue="Python.backend" />

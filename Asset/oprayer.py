@@ -32,8 +32,9 @@ def show_prayer():
                 if now.minute < int(value[3:5]):
                     imports_prayer.append([prayer_dict[index], value])
             elif now.hour > int(value[0:2]):
-                print("This Pryaer is finished")
+                # print("This Pryaer is finished")
                 # imports_prayer.append([prayer_dict[index], value])
+                pass
 
         # print(index, prayer_dict[index], value)
 
