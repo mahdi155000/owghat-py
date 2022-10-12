@@ -2,9 +2,6 @@ from Asset import backend
 # import backend
 import persiantools.jdatetime
 from datetime import datetime
-import os
-
-
 def show_prayer():
     today =str(persiantools.jdatetime.JalaliDate.today())
     # print(today)
