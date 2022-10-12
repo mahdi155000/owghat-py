@@ -42,7 +42,6 @@ def read_data(name, pdate):
     conn = sqlite3.connect(DATABASE_PATH + "/new_prayer.db")
     cur = conn.cursor()
     cur.execute(f"SELECT * FROM {name} WHERE PDate=?;",(pdate,))
-    conn.close()
     all_result = cur.fetchall()
     return all_result
 
