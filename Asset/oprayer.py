@@ -2,6 +2,7 @@ from Asset import backend
 # import backend
 import persiantools.jdatetime
 from datetime import datetime
+import os
 
 
 def show_prayer():
@@ -34,8 +35,8 @@ def show_prayer():
                 if now.minute < int(value[3:5]):
                     imports_prayer.append([prayer_dict[index], value])
             elif now.hour > int(value[0:2]):
-                # print("This Pryaer is finished")
-                imports_prayer.append([prayer_dict[index], value])
+                print("This Pryaer is finished")
+                # imports_prayer.append([prayer_dict[index], value])
 
         # print(index, prayer_dict[index], value)
 
