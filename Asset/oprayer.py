@@ -11,7 +11,7 @@ def show_prayer():
     all_prayer = backend.read_data(backend.data_name, today)
     all_prayer = all_prayer[0]
     print(all_prayer)
-    print("---------------------------------------------------------")
+    print("---------------------------------------------------------------------")
 
     prayer_dict = {0:"Date", 1:"Imsaak", 2:"Sunrise", 3:"Nooon", 4:"Sunset", 5:"Maghreb", 6:"Midnight"}
 
