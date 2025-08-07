@@ -42,8 +42,8 @@ def show_prayer():
         hours, remainder = divmod(time_left.seconds, 3600)
         minutes = remainder // 60
         print(next_prayer)
-        print(f"( you have left {hours:02d}:{minutes:02d})")
-        return prayer_time, next_prayer, f"( you have left {hours:02d}:{minutes:02d})"
+        # print(f"( you have left {hours:02d}:{minutes:02d})")
+        return prayer_time, f"( you have left {hours:02d}:{minutes:02d} )"
     else:
         print("No upcoming prayer for today.")
         return prayer_time, None, "( no prayer left today )"
