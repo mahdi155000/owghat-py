@@ -2,8 +2,8 @@ import requests
 from datetime import datetime
 import backend
 
-api_month= 11
-api_day= 14
+api_month= 1
+api_day= 1
 response = requests.get("https://api.keybit.ir/owghat")
 parameters = {
 #    "city": "سبزوار",
@@ -105,13 +105,13 @@ while True:
             data_list = show_prayer_time(prayer_time)
             data_list = tuple(data_list)
             if month <10 and day < 10:
-                backend.add_time(data_name, "1402-" + "0"+  str(month) + "-" + "0"+ str(day), data_list)
+                backend.add_time(data_name, "1404-" + "0"+  str(month) + "-" + "0"+ str(day), data_list)
             elif month < 10:
-                backend.add_time(data_name, "1402-" + "0" + str(month) + "-" + str(day), data_list)
+                backend.add_time(data_name, "1404-" + "0" + str(month) + "-" + str(day), data_list)
             elif month > 9 and day < 10:
-                backend.add_time(data_name, "1402-" +  str(month) + "-" + "0"+ str(day), data_list)
+                backend.add_time(data_name, "1404-" +  str(month) + "-" + "0"+ str(day), data_list)
             else:
-                backend.add_time(data_name, "1402-" + str(month) + "-" + str(day), data_list)
+                backend.add_time(data_name, "1404-" + str(month) + "-" + str(day), data_list)
             # else:
             #     backend.add_time(data_name, "1402-" + str(month) + "-" + str(day), data_list)
             #     if day < 10:

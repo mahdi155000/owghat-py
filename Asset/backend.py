@@ -47,6 +47,7 @@ def read_data(name, pdate):
 
 
 data_name = 'new_prayer'
+create_database("new_prayer")
 # data_list = prayer.show_prayer_time()
 # data_list = tuple(data_list)
 # day = prayer.api_day
