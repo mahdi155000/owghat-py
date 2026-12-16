@@ -27,8 +27,8 @@ This project provides:
 | :--- | :--- |
 | `backend.py` | SQLite helper module for `Asset/new_prayer.db` (`create_database`, `add_time`, `drop_table`, `read_data`). Automatically ensures the `new_prayer` table exists when imported. |
 | `oprayer.py` | Offline prayer-time lookup module (`show_prayer()`) that reads today's Jalali date from `Asset/new_prayer.db`, prints all prayer times, and computes the time remaining until the next prayer. |
-| `prayer.py` | Populates `Asset/new_prayer.db` for Jalali year `1404` by querying `https://api.keybit.ir/owghat` (configured for coordinates `lat=36.210356`, `long=57.678625` — Sabzevar). Also includes helper functions (`show_all_prayer`, `show_prayer_time`, `find_now_prayer`). |
-| `prayer-aviny.py` | Alternative API client that fetches live prayer times from `https://prayer.aviny.com/api/prayertimes/<city_code>` (configured with `city_code = "822"`) on import and provides `show_all_data()`, `show_all_prayer()`, `prayer_database()`, and `find_now_prayer()`. |
+| `prayer.py` | Populates `Asset/new_prayer.db` for Jalali year `1405` by querying `https://api.keybit.ir/owghat` (configured for coordinates `lat=36.210356`, `long=57.678625` — Sabzevar). Also includes helper functions (`show_all_prayer`, `show_prayer_time`, `find_now_prayer`). |
+| `prayer-aviny.py` | Aviny WebService API client (`https://prayer.aviny.com/api/prayertimes/<city_code>`, configured with `city_code = "822"`). Fetches today's prayer times, saves them to `Asset/new_prayer.db` via `backend`, and provides `fetch_prayer_times()`, `get_cities()`, `show_all_data()`, `show_all_prayer()`, `prayer_database()`, `find_now_prayer()`, and `save_today_prayer()`. |
 | `get.py` | Small script testing `https://api.keybit.ir/owghat` with `city="سبزوار"`. |
 | `get-test.py` | Small script testing `https://api.keybit.ir/ayamidanid`. |
 | `CrDatabase.py` | Empty placeholder file (0 bytes). |
@@ -98,18 +98,18 @@ print(rows)
 
 ### 3. Fetch and populate prayer times from the Keybit API
 
-> **Warning:** Running `Asset/prayer.py` executes its top-level loop immediately, sending requests to `https://api.keybit.ir/owghat` and inserting rows with `1404-MM-DD` keys into `Asset/new_prayer.db` (which will fail with a primary key constraint error if those dates already exist).
+> **Warning:** Running `Asset/prayer.py` executes its loop immediately, sending requests to `https://api.keybit.ir/owghat` and inserting rows with `1405-MM-DD` keys into `Asset/new_prayer.db` (which will fail with a primary key constraint error if those dates already exist).
 
-Because `Asset/prayer.py` uses `import backend`, run it from inside `Asset/`. To target a different location or Jalali year, update the coordinates (`long`, `lat`) and year prefix (`"1404-"`) in `Asset/prayer.py` before running:
+Because `Asset/prayer.py` uses `import backend`, run it from inside `Asset/`. To target a different location or Jalali year, update the coordinates (`long`, `lat`) and year prefix (`"1405-"`) in `Asset/prayer.py` before running:
 
 ```bash
 cd Asset && python3 prayer.py
 ```
 
-### 4. Fetch current prayer times from the Aviny API
+### 4. Fetch and save today's prayer times from the Aviny API
 
 ```bash
-python3 -i Asset/prayer-aviny.py
+python3 Asset/prayer-aviny.py
 ```
 
-`Asset/prayer-aviny.py` fetches live data for `city_code = "822"` on import and provides `show_all_data()`, `show_all_prayer()`, `prayer_database()`, and `find_now_prayer()`.
+`Asset/prayer-aviny.py` fetches today's prayer times for `city_code = "822"`, saves them to `Asset/new_prayer.db` if not already present, and prints the next upcoming prayer. (Note: the Aviny API only returns today's prayer times and does not accept `month`/`day` query parameters.)
